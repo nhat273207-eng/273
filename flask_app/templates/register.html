@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% set active_tab = 'register' %}
+{% block title %}Đăng ký tài khoản — Nhịp Khỏe{% endblock %}
+
+{% block content %}
+<div class="box auth-box">
+  <h2>Đăng ký tài khoản</h2>
+  <form class="stack-form" method="post" action="{{ url_for('register') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>
+      Họ tên
+      <input type="text" name="hoten" value="{{ hoten or '' }}" maxlength="100" required>
+    </label>
+    <label>
+      Email
+      <input type="email" name="email" value="{{ email or '' }}" maxlength="150" required autocomplete="email">
+    </label>
+    <label>
+      Mật khẩu (tối thiểu 6 ký tự)
+      <input type="password" name="password" minlength="6" required autocomplete="new-password">
+    </label>
+    <button type="submit">Đăng ký</button>
+  </form>
+  <p class="auth-switch">
+    Đã có tài khoản? <a href="{{ url_for('login') }}">Đăng nhập</a>
+  </p>
+</div>
+{% endblock %}

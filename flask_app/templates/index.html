@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}Tổng quan — Nhịp Khỏe{% endblock %}
+
+{% block content %}
+<div class="stats">
+  <div class="box">
+    <small>Cân nặng</small>
+    {% if latest_health %}
+      <b>{{ latest_health.weight_kg|vn_decimal }} kg</b>
+      <small>Cập nhật {{ latest_health.recorded_date.strftime('%d/%m/%Y') }}</small>
+    {% else %}
+      <b>—</b>
+      <small>Chưa có chỉ số</small>
+    {% endif %}
+  </div>
+
+  <div class="box">
+    <small>BMI</small>
+    {% if bmi_value is not none %}
+      <b>{{ bmi_value|vn_decimal }}</b>
+      <small>{{ bmi_label }}</small>
+    {% else %}
+      <b>—</b>
+      <small>{{ bmi_label }}</small>
+    {% endif %}
+  </div>
+
+  <div class="box">
+    <small>Phút tập tuần này</small>
+    <b>{{ week_minutes|vn_int }}</b>
+    <small>{{ week_range }}</small>
+  </div>
+
+  <div class="box">
+    <small>Calo tiêu hao</small>
+    <b>{{ week_calories|vn_int }}</b>
+    <small>kcal trong tuần</small>
+  </div>
+</div>
+
+<div class="box">
+  <div class="box-head">
+    <h2>Số phút tập trong tuần</h2>
+    <small>{{ week_range }}</small>
+  </div>
+  <div class="week">
+    {% for day in week_chart %}
+      <div class="week-col">
+        <div class="week-bar-area">
+          <span class="week-val">{% if day.minutes > 0 %}{{ day.minutes }}'{% endif %}</span>
+          <i style="height: {{ day.pct }}%" title="{{ day.label }} ({{ day.date_str }}): {{ day.minutes }} phút"></i>
+        </div>
+        <span class="week-day {% if day.is_today %}today{% endif %}">{{ day.label }}</span>
+        <span class="week-date">{{ day.date_str }}</span>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+
+{% if latest_health and (latest_health.heart_rate is not none or latest_health.sleep_hours is not none) %}
+<div class="stats">
+  <div class="box">
+    <small>Nhịp tim gần nhất</small>
+    <b>{% if latest_health.heart_rate is not none %}{{ latest_health.heart_rate }} bpm{% else %}—{% endif %}</b>
+  </div>
+  <div class="box">
+    <small>Giờ ngủ gần nhất</small>
+    <b>{% if latest_health.sleep_hours is not none %}{{ latest_health.sleep_hours|vn_decimal }} giờ{% else %}—{% endif %}</b>
+  </div>
+</div>
+{% endif %}
+{% endblock %}

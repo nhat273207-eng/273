@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nhịp Khỏe: sức khỏe và nhật ký tập luyện</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef3f6;--card:#fff;--ink:#12283a;--mute:#5b7083;--blue:#1457d9;--lime:#c8f04a;--line:#d5e0e8}
+*{box-sizing:border-box;margin:0}
+body{font-family:"Be Vietnam Pro",sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+header{background:var(--blue);color:#fff;padding:16px 5%;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+h1{font-size:1.5rem;font-weight:800}h2{font-size:1.2rem;margin-bottom:12px}
+nav{display:flex;flex-wrap:wrap;gap:4px}
+nav button{background:none;color:#fff;border:0}
+nav button.on{background:var(--lime);color:var(--ink)}
+button{font:600 .95rem "Be Vietnam Pro",sans-serif;padding:9px 16px;border-radius:6px;border:0;background:var(--blue);color:#fff;cursor:pointer}
+:focus-visible{outline:3px solid #f59e0b}
+main{max-width:980px;margin:auto;padding:24px 16px}
+section{display:none}section.on{display:block}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:16px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px}
+.stats b{display:block;font-size:1.9rem;font-weight:800}
+small{color:var(--mute)}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;height:180px}
+.week div{display:flex;flex-direction:column;justify-content:flex-end;text-align:center;font-size:.8rem}
+.week i{display:block;background:var(--lime);border-bottom:4px solid var(--blue)}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;align-items:end}
+label{font-size:.85rem;font-weight:600}
+input,select{width:100%;padding:9px;border:1px solid var(--line);border-radius:6px;font:inherit}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;white-space:nowrap}
+th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line)}
+</style>
+</head>
+<body>
+<header>
+  <h1>Nhịp Khỏe</h1>
+  <nav>
+    <button class="on" data-tab="home">Tổng quan</button>
+    <button data-tab="health">Sức khỏe</button>
+    <button data-tab="workout">Nhật ký tập</button>
+    <button data-tab="account">Tài khoản</button>
+  </nav>
+</header>
+<main>
+<section id="home" class="on">
+  <div class="stats">
+    <div class="box"><small>Cân nặng</small><b>62 kg</b></div>
+    <div class="box"><small>BMI</small><b>21,5</b><small>Bình thường</small></div>
+    <div class="box"><small>Phút tập tuần này</small><b>165</b></div>
+    <div class="box"><small>Calo tiêu hao</small><b>1.240</b></div>
+  </div>
+  <div class="box">
+    <h2>Số phút tập trong tuần</h2>
+    <div class="week">
+      <div><i style="height:40%"></i>T2</div><div><i style="height:0"></i>T3</div>
+      <div><i style="height:60%"></i>T4</div><div><i style="height:30%"></i>T5</div>
+      <div><i style="height:0"></i>T6</div><div><i style="height:90%"></i>T7</div>
+      <div><i style="height:0"></i>CN</div>
+    </div>
+  </div>
+</section>
+
+<section id="health">
+  <div class="box">
+    <h2>Ghi chỉ số hôm nay</h2>
+    <form data-table="healthRows">
+      <label>Ngày<input type="date" name="ngay" required></label>
+      <label>Cân nặng (kg)<input type="number" name="can" min="20" max="300" step="0.1" required></label>
+      <label>Chiều cao (cm)<input type="number" name="cao" min="100" max="250" required></label>
+      <label>Nhịp tim (lần/phút)<input type="number" name="tim" min="30" max="220"></label>
+      <label>Giờ ngủ<input type="number" name="ngu" min="0" max="24" step="0.5"></label>
+      <button>Lưu chỉ số</button>
+    </form>
+  </div>
+  <div class="box scroll">
+    <h2>Lịch sử chỉ số</h2>
+    <table>
+      <thead><tr><th>Ngày</th><th>Cân nặng</th><th>Chiều cao</th><th>Nhịp tim</th><th>Giờ ngủ</th></tr></thead>
+      <tbody id="healthRows"><tr><td>2026-12-22</td><td>62</td><td>170</td><td>72</td><td>7</td></tr></tbody>
+    </table>
+  </div>
+</section>
+
+<section id="workout">
+  <div class="box">
+    <h2>Thêm buổi tập</h2>
+    <form data-table="workoutRows">
+      <label>Ngày<input type="date" name="ngay" required></label>
+      <label>Môn tập<select name="mon"><option>Chạy bộ</option><option>Đạp xe</option><option>Bơi</option><option>Gym</option><option>Yoga</option></select></label>
+      <label>Thời gian (phút)<input type="number" name="phut" min="1" required></label>
+      <label>Calo<input type="number" name="calo" min="0"></label>
+      <label>Ghi chú<input name="ghichu"></label>
+      <button>Lưu buổi tập</button>
+    </form>
+  </div>
+  <div class="box scroll">
+    <h2>Các buổi đã tập</h2>
+    <table>
+      <thead><tr><th>Ngày</th><th>Môn</th><th>Phút</th><th>Calo</th><th>Ghi chú</th></tr></thead>
+      <tbody id="workoutRows"><tr><td>2026-12-19</td><td>Chạy bộ</td><td>45</td><td>380</td><td>5 km</td></tr></tbody>
+    </table>
+  </div>
+</section>
+
+<section id="account">
+  <div class="box">
+    <h2>Đăng nhập</h2>
+    <form>
+      <label>Email<input type="email" name="email" required></label>
+      <label>Mật khẩu<input type="password" name="password" required></label>
+      <button>Đăng nhập</button>
+    </form>
+  </div>
+  <div class="box">
+    <h2>Đăng ký tài khoản</h2>
+    <form>
+      <label>Họ tên<input name="hoten" required></label>
+      <label>Email<input type="email" name="email" required></label>
+      <label>Mật khẩu<input type="password" name="password" minlength="6" required></label>
+      <button>Đăng ký</button>
+    </form>
+  </div>
+</section>
+</main>
+<script>
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('nav button, section').forEach(e => e.classList.remove('on'));
+  b.classList.add('on');
+  document.getElementById(b.dataset.tab).classList.add('on');
+});
+// Chỉ để chạy thử giao diện; khi nối Flask thì thay bằng gửi form về server
+document.querySelectorAll('form').forEach(f => f.onsubmit = e => {
+  e.preventDefault();
+  if (!f.dataset.table) return;
+  const row = document.getElementById(f.dataset.table).insertRow(0);
+  new FormData(f).forEach(v => row.insertCell().textContent = v);
+  f.reset();
+});
+</script>
+</body>
+</html>

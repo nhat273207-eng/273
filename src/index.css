@@ -1,0 +1,199 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #eef3f6;
+  --card: #fff;
+  --ink: #12283a;
+  --mute: #5b7083;
+  --blue: #1457d9;
+  --lime: #c8f04a;
+  --line: #d5e0e8;
+  --danger: #b91c1c;
+  --danger-bg: #fef2f2;
+  --danger-line: #fecaca;
+  --ok: #166534;
+  --ok-bg: #f0fdf4;
+  --ok-line: #bbf7d0;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: "Be Vietnam Pro", system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  :focus-visible {
+    outline: 3px solid #f59e0b;
+    outline-offset: 2px;
+  }
+}
+
+.nk-header {
+  background: var(--blue);
+  color: #fff;
+  padding: 16px 5%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nk-title {
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.nk-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+}
+
+.nk-nav button {
+  font: 600 0.95rem "Be Vietnam Pro", sans-serif;
+  padding: 9px 15px;
+  border-radius: 6px;
+  border: 0;
+  background: none;
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.nk-nav button:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.nk-nav button.on {
+  background: var(--lime);
+  color: var(--ink);
+}
+
+.nk-main {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+.nk-main.wide {
+  max-width: 1120px;
+}
+
+.nk-box {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 18px;
+  margin-bottom: 16px;
+}
+
+.nk-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font: 600 0.95rem "Be Vietnam Pro", sans-serif;
+  padding: 9px 16px;
+  border-radius: 6px;
+  border: 0;
+  background: var(--blue);
+  color: #fff;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.nk-btn:hover {
+  opacity: 0.92;
+}
+
+.nk-btn-secondary {
+  background: #e2eaf0;
+  color: var(--ink);
+}
+
+.nk-btn-danger {
+  background: var(--danger);
+  color: #fff;
+}
+
+.nk-btn-sm {
+  font-size: 0.85rem;
+  padding: 5px 10px;
+}
+
+.nk-input,
+.nk-select {
+  width: 100%;
+  margin-top: 4px;
+  padding: 9px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font: inherit;
+  background: #fff;
+  color: var(--ink);
+}
+
+.nk-label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.nk-week {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+  height: 190px;
+  padding-top: 8px;
+}
+
+.nk-week-bar {
+  display: block;
+  width: 100%;
+  background: var(--lime);
+  border-bottom: 4px solid var(--blue);
+  border-radius: 4px 4px 0 0;
+  transition: height 250ms ease;
+}
+
+.nk-table {
+  width: 100%;
+  border-collapse: collapse;
+  white-space: nowrap;
+}
+
+.nk-table th,
+.nk-table td {
+  text-align: left;
+  padding: 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.nk-table th {
+  font-size: 0.85rem;
+  color: var(--mute);
+  font-weight: 600;
+}
+
+.nk-alert-ok {
+  background: var(--ok-bg);
+  color: var(--ok);
+  border: 1px solid var(--ok-line);
+}
+
+.nk-alert-err {
+  background: var(--danger-bg);
+  color: var(--danger);
+  border: 1px solid var(--danger-line);
+}

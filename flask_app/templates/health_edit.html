@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Sửa chỉ số sức khỏe — Nhịp Khỏe{% endblock %}
+
+{% block content %}
+<div class="box">
+  <h2>Sửa chỉ số sức khỏe</h2>
+  <form class="grid-form" method="post" action="{{ url_for('health_edit', record_id=record.id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>
+      Ngày
+      <input type="date" name="ngay" value="{{ record.recorded_date.strftime('%Y-%m-%d') }}" required>
+    </label>
+    <label>
+      Cân nặng (kg)
+      <input type="number" name="can" min="20" max="300" step="0.1" value="{{ record.weight_kg }}" required>
+    </label>
+    <label>
+      Chiều cao (cm)
+      <input type="number" name="cao" min="100" max="250" step="0.1" value="{{ record.height_cm }}" required>
+    </label>
+    <label>
+      Nhịp tim (lần/phút)
+      <input type="number" name="tim" min="30" max="220" value="{{ record.heart_rate if record.heart_rate is not none else '' }}">
+    </label>
+    <label>
+      Giờ ngủ
+      <input type="number" name="ngu" min="0" max="24" step="0.5" value="{{ record.sleep_hours if record.sleep_hours is not none else '' }}">
+    </label>
+    <div class="form-actions">
+      <button type="submit">Cập nhật</button>
+      <a class="btn btn-secondary" href="{{ url_for('health') }}">Hủy</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% block title %}Nhật ký tập — Nhịp Khỏe{% endblock %}
+
+{% block content %}
+<div class="box">
+  <h2>Thêm buổi tập</h2>
+  <form class="grid-form" method="post" action="{{ url_for('workouts') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>
+      Ngày
+      <input type="date" name="ngay" value="{{ today_str }}" required>
+    </label>
+    <label>
+      Môn tập
+      <select name="mon" required>
+        {% for sport in allowed_sports %}
+          <option value="{{ sport }}">{{ sport }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>
+      Thời gian (phút)
+      <input type="number" name="phut" min="1" max="1440" required>
+    </label>
+    <label>
+      Calo
+      <input type="number" name="calo" min="0" max="20000" value="0">
+    </label>
+    <label>
+      Ghi chú
+      <input type="text" name="ghichu" maxlength="255" placeholder="Ví dụ: 5 km">
+    </label>
+    <button type="submit">Lưu buổi tập</button>
+  </form>
+</div>
+
+<div class="box">
+  <h2>Lọc buổi tập</h2>
+  <form class="grid-form" method="get" action="{{ url_for('workouts') }}">
+    <label>
+      Theo ngày
+      <input type="date" name="ngay" value="{{ filter_date }}">
+    </label>
+    <label>
+      Theo môn tập
+      <select name="mon">
+        <option value="">Tất cả môn</option>
+        {% for sport in allowed_sports %}
+          <option value="{{ sport }}" {% if filter_sport == sport %}selected{% endif %}>{{ sport }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <div class="form-actions">
+      <button type="submit">Lọc</button>
+      <a class="btn btn-secondary" href="{{ url_for('workouts') }}">Bỏ lọc</a>
+    </div>
+  </form>
+</div>
+
+<div class="box scroll">
+  <div class="box-head">
+    <h2>Các buổi đã tập</h2>
+    <small>{{ rows|length }} buổi tập</small>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th>Ngày</th>
+        <th>Môn</th>
+        <th>Phút</th>
+        <th>Calo</th>
+        <th>Ghi chú</th>
+        <th>Thao tác</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for w in rows %}
+        <tr>
+          <td>{{ w.workout_date.strftime('%Y-%m-%d') }}</td>
+          <td>{{ w.sport }}</td>
+          <td>{{ w.duration_min|vn_int }}</td>
+          <td>{{ w.calories|vn_int }}</td>
+          <td>{{ w.notes or '—' }}</td>
+          <td>
+            <div class="actions">
+              <a class="btn btn-secondary btn-sm" href="{{ url_for('workout_edit', workout_id=w.id) }}">Sửa</a>
+              <form method="post" action="{{ url_for('workout_delete', workout_id=w.id) }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" class="btn-danger btn-sm">Xóa</button>
+              </form>
+            </div>
+          </td>
+        </tr>
+      {% else %}
+        <tr>
+          <td colspan="6" class="empty-row">Chưa có buổi tập nào phù hợp.</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

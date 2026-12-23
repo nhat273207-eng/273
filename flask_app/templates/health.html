@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}Chỉ số sức khỏe — Nhịp Khỏe{% endblock %}
+
+{% block content %}
+<div class="box">
+  <h2>Ghi chỉ số hôm nay</h2>
+  <form class="grid-form" method="post" action="{{ url_for('health') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>
+      Ngày
+      <input type="date" name="ngay" value="{{ today_str }}" required>
+    </label>
+    <label>
+      Cân nặng (kg)
+      <input type="number" name="can" min="20" max="300" step="0.1" required>
+    </label>
+    <label>
+      Chiều cao (cm)
+      <input type="number" name="cao" min="100" max="250" step="0.1" required>
+    </label>
+    <label>
+      Nhịp tim (lần/phút)
+      <input type="number" name="tim" min="30" max="220">
+    </label>
+    <label>
+      Giờ ngủ
+      <input type="number" name="ngu" min="0" max="24" step="0.5">
+    </label>
+    <button type="submit">Lưu chỉ số</button>
+  </form>
+</div>
+
+<div class="box scroll">
+  <div class="box-head">
+    <h2>Lịch sử chỉ số</h2>
+    <small>{{ rows|length }} bản ghi</small>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th>Ngày</th>
+        <th>Cân nặng</th>
+        <th>Chiều cao</th>
+        <th>BMI</th>
+        <th>Nhịp tim</th>
+        <th>Giờ ngủ</th>
+        <th>Thao tác</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for r in rows %}
+        <tr>
+          <td>{{ r.recorded_date.strftime('%Y-%m-%d') }}</td>
+          <td>{{ r.weight_kg|vn_decimal }} kg</td>
+          <td>{{ r.height_cm|vn_decimal }} cm</td>
+          <td>
+            <strong>{{ r.bmi|vn_decimal }}</strong>
+            <span class="bmi-note">({{ r.bmi_label }})</span>
+          </td>
+          <td>{% if r.heart_rate is not none %}{{ r.heart_rate }}{% else %}—{% endif %}</td>
+          <td>{% if r.sleep_hours is not none %}{{ r.sleep_hours|vn_decimal }}{% else %}—{% endif %}</td>
+          <td>
+            <div class="actions">
+              <a class="btn btn-secondary btn-sm" href="{{ url_for('health_edit', record_id=r.id) }}">Sửa</a>
+              <form method="post" action="{{ url_for('health_delete', record_id=r.id) }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" class="btn-danger btn-sm">Xóa</button>
+              </form>
+            </div>
+          </td>
+        </tr>
+      {% else %}
+        <tr>
+          <td colspan="7" class="empty-row">Chưa có chỉ số sức khỏe nào. Hãy thêm bản ghi đầu tiên ở trên!</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

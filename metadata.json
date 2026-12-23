@@ -1,0 +1,6 @@
+{
+  "name": "Nhịp Khỏe — Flask & MySQL",
+  "description": "Bộ mã nguồn Python Flask + Jinja2 + MySQL (có CSRF, mã hóa mật khẩu, BMI, nhật ký tập, biểu đồ 7 ngày) và giao diện xem trước cho đề tài Nhịp Khỏe.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
